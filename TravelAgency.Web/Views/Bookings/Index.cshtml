@@ -1,0 +1,108 @@
+﻿@model IEnumerable<TravelAgency.Domain.DomainModels.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1>📋 My Bookings (@Model?.Count() results)</h1>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success">
+                <i class="bi bi-plus-lg"></i> New
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x display-1 text-muted mb-4"></i>
+            <h3 class="mb-3">You have no reservations</h3>
+            <a asp-controller="TravelOffers" asp-action="Index" class="btn btn-outline-secondary">
+                🛍️ Shop Offers
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr class="border-bottom">
+                            <td>
+                                <strong>#@booking.Id</strong>
+                            </td>
+                            <td>
+                                @booking.BookingDate.ToString("dd.MM.yyyy HH:mm")
+                                @if (!string.IsNullOrEmpty(booking.PaymentIntentId))
+                                {
+                                    <br>
+
+                                    <small class="text-muted">PI: @booking.PaymentIntentId</small>
+                                }
+                            </td>
+                            <td>
+                                <strong class="fs-4 text-success">@booking.TotalPrice€</strong>
+                            </td>
+                            <td>
+                                @if (booking.Status == "Paid")
+                                {
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="bi bi-check-lg"></i> PAID
+                                    </span>
+                                }
+                                else if (booking.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning px-3 py-2">
+                                        <i class="bi bi-clock"></i> PENDING
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@booking.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    @if (booking.Status == "Pending" && User.IsInRole("User"))
+                                    {
+                                        <a asp-action="Pay" asp-route-id="@booking.Id"
+                                           class="btn btn-sm btn-success">
+                                            <i class="bi bi-credit-card"></i> Pay
+                                        </a>
+                                    }
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@booking.Id"
+                                           class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@booking.Id"
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Delete?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

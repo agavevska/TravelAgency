@@ -1,0 +1,69 @@
+﻿@model TravelAgency.Domain.DTO.AddToCartDTO
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-4 rounded-top-4"
+                     style="background: linear-gradient(135deg, var(--terracotta) 100%">
+                    <i class="bi bi-cart-plus fs-1 mb-2"></i>
+                    <h2 class="mb-0 fw-bold" style="color: beige">Add to Cart</h2>
+                    <p class="mb-0 opacity-75">Complete booking details</p>
+                </div>
+
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <div class="alert alert-warning text-center m-3">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Please <a asp-controller="Account" asp-action="Login" class="fw-bold">login</a> to continue
+                    </div>
+                }
+                else if (User.IsInRole("User"))
+                {
+                    <form asp-action="AddToCart" method="post" class="card-body p-4">
+                        <input type="hidden" asp-for="SelectedTravelOfferId" />
+
+                        <div class="row mb-4">
+                            <div class="col-3">
+                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center p-3">
+                                    <i class="bi bi-geo-alt fs-3 text-primary"></i>
+                                </div>
+                            </div>
+                            <div class="col-9 ps-0">
+                                <h4 class="fw-bold mb-1">@Model.SelectedTravelOfferTitle</h4>
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="badge bg-success">@Model.SelectedTravelOfferPrice €</span>
+                                    <small class="text-muted">per person</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-people me-1"></i>Number of travelers
+                            </label>
+                            <input asp-for="NumberOfTravelers" type="number" min="1" max="20"
+                                   class="form-control form-control-lg" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-calendar3 me-1"></i>Travel date
+                            </label>
+                            <input type="date" name="TravelDate" class="form-control form-control-lg"
+                                   min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold shadow-sm">
+                            <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

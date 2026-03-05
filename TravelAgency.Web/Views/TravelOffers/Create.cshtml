@@ -1,0 +1,57 @@
+﻿@model TravelAgency.Domain.DomainModels.TravelOffer
+
+@{
+    ViewData["Title"] = "Create Travel Offer";
+}
+
+<h2>Create Travel Offer</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DurationDays"></label>
+        <input asp-for="DurationDays" class="form-control" />
+        <span asp-validation-for="DurationDays" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AvailableFrom"></label>
+        <input asp-for="AvailableFrom" type="date" class="form-control" />
+        <span asp-validation-for="AvailableFrom" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AvailableTo"></label>
+        <input asp-for="AvailableTo" type="date" class="form-control" />
+        <span asp-validation-for="AvailableTo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="TravelOfferImage">Image URL</label>
+        <input asp-for="TravelOfferImage" class="form-control" placeholder="https://example.com/image.jpg" />
+        <span asp-validation-for="TravelOfferImage" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DestinationId">Destination</label>
+        <select asp-for="DestinationId"
+                asp-items="ViewBag.Destinations"
+                class="form-control">
+            <option value="">-- select destination --</option>
+        </select>
+        <span asp-validation-for="DestinationId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
+</form>

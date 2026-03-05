@@ -1,0 +1,79 @@
+﻿@model TravelAgency.Domain.DomainModels.Destination
+@using TravelAgency.Domain.DTO
+
+@{
+    ViewData["Title"] = $"{Model.Name} - Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">@Model.Name</h1>
+        <h2 class="fs-3 text-muted mb-4">@Model.Country</h2>
+        <p class="lead px-4 mx-auto" style="max-width: 800px;">
+            @Model.Description
+        </p>
+    </div>
+
+    @if (ViewBag.Weather != null)
+    {
+        var weather = ViewBag.Weather as WeatherInfo;
+        <div class="weather-section text-center mb-5">
+            <h3 class="mb-4">🌍 Weather Now</h3>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem;">
+                <img src="@weather.IconUrl" alt="weather" style="width: 100px; height: 100px;" />
+                <div>
+                    <h1 style="font-size: 4rem; margin: 0; font-weight: 700; color: var(--dark-brown);">@weather.Temperature</h1>
+                    <p style="font-size: 1.5rem; margin: 0; color: var(--secondary-brown);">@weather.Condition</p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4 text-center">✈️ Best Offers</h2>
+        </div>
+        @if (Model.TravelOffers != null && Model.TravelOffers.Any())
+        {
+            @foreach (var offer in Model.TravelOffers)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-3">@offer.Title</h4>
+                            <div class="mb-3">
+                                <small class="text-muted">Duration:</small><br>
+                                <strong>@offer.DurationDays days</strong>
+                            </div>
+                            <div class="mb-4">
+                                <span class="fs-1 fw-bold text-success">@offer.Price€</span>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-controller="TravelOffers" asp-action="Details" asp-route-id="@offer.Id"
+                                   class="btn btn-primary btn-lg">👁️ Details</a>
+                                <a asp-controller="TravelOffers" asp-action="AddToCart" asp-route-id="@offer.Id"
+                                   class="btn btn-success btn-lg">🛒 Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <h4>🚀 New!</h4>
+                    <p>There are no offers for @Model.Name yet. Be the first to visit!</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5">
+            ← Back to Destinations
+        </a>
+    </div>
+</div>

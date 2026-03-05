@@ -1,0 +1,100 @@
+﻿@model TravelAgency.Domain.DomainModels.Booking
+
+@{
+    ViewData["Title"] = "Booking details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        <h1>Booking details</h1>
+        <div class="text-muted">
+            Booking ID: <strong>@Model.Id</strong>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="h4 text-success mb-1">@Model.TotalPrice€</div>
+            <div class="text-muted">Total amount</div>
+        </div>
+        <div class="col-md-4">
+            <div class="fw-semibold">@Model.BookingDate.ToString("dd.MM.yyyy HH:mm")</div>
+            <div class="text-muted">Booking date</div>
+        </div>
+        <div class="col-md-4">
+            @if (Model.Status == "Paid")
+            {
+                <span class="badge bg-success px-3 py-2">
+                    <i class="bi bi-check-circle me-1"></i> Paid
+                </span>
+            }
+            else if (Model.Status == "Pending")
+            {
+                <span class="badge bg-warning px-3 py-2">
+                    <i class="bi bi-clock me-1"></i> Pending
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-secondary px-3 py-2">@Model.Status</span>
+            }
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h4 class="mb-4">Offers in this booking</h4>
+        <div class="row g-4">
+            @foreach (var item in Model.BookingItems)
+            {
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-4 hover-lift">
+                        <div class="fw-bold mb-3">@item.TravelOffer.Title</div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted fs-6">
+                                <i class="bi bi-people me-1"></i>
+                                @item.NumberOfTravelers travelers
+                            </span>
+                            <span class="h5 text-success mb-0">@item.Price€</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4 class="mb-3">Booking info</h4>
+        <dl class="row">
+            <dt class="col-sm-3">User</dt>
+            <dd class="col-sm-9">@Model.User?.Id</dd>
+            <dt class="col-sm-3">Payment Intent</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.PaymentIntentId) ? "-" : Model.PaymentIntentId)</dd>
+        </dl>
+
+        <div class="mt-4">
+            @if (Model.Status == "Paid")
+            {
+                <a asp-action="DownloadReceipt" asp-route-id="@Model.Id"
+                   class="btn btn-success me-3">
+                    <i class="bi bi-file-pdf-fill me-2"></i>Download Receipt
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                ← Back to list
+            </a>
+        </div>
+    </div>
+
+</div>
+<style>
+    .hover-lift {
+        transition: all 0.2s ease;
+        cursor: default;
+    }
+
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+</style>
